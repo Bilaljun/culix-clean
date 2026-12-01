@@ -4,26 +4,26 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light"/>
-<title>Culix Clean – Reinigung &amp; Hauswartung | Spreitenbach, Aargau und Zürich</title>
-<link rel="canonical" href="https://culix.ch/"/>
+<title>Culix Clean – Reinigung &amp; Hauswartung Spreitenbach</title>
+<link rel="canonical" href="https://www.culix.ch/"/>
+<meta name="robots" content="index,follow"/>
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png"/>
+<link rel="apple-touch-icon" href="favicon.png"/>
 <meta name="google-site-verification" content="dGFHiNqXLnVLWpW_dBvwrgruM8hk9h2id2o0S1l-h2U" />
-<meta property="og:url" content="https://culix.ch/"/>
 <meta property="og:site_name" content="Culix Clean"/>
 <meta property="og:title" content="Culix Clean – Reinigung &amp; Hauswartung"/>
 <meta property="og:type" content="website"/>
-<meta property="og:image" content="https://bilaljun.github.io/culix-website/culix-clean-logo.png"/>
+<meta property="og:description" content="Professionelle Reinigung, Hauswartung und Gebäudeservice in Spreitenbach, im Aargau und in Zürich. Jetzt Offerte anfragen."/>
+<meta property="og:image" content="https://www.culix.ch/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Culix Clean – Reinigung &amp; Hauswartung"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta property="og:url" content="https://www.culix.ch/"/>
+<meta property="og:locale" content="de_CH"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://www.culix.ch/#website", "url": "https://www.culix.ch/", "name": "Culix Clean", "alternateName": ["Culix Reinigung & Hauswartung", "Culix"], "inLanguage": "de-CH"}, {"@type": "LocalBusiness", "@id": "https://www.culix.ch/#business", "name": "Culix Clean", "alternateName": "Culix Reinigung & Hauswartung", "url": "https://www.culix.ch/", "image": "https://www.culix.ch/culix-clean-logo.png", "logo": "https://www.culix.ch/culix-clean-logo.png", "telephone": "+41765008915", "email": "culix.hauswartung@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "Limmatstrasse 2", "postalCode": "8957", "addressLocality": "Spreitenbach", "addressCountry": "CH"}}]}</script>
 <meta name="description" content="Culix Clean – professionelle Reinigung, Hauswartung und Gebäudeservice in Spreitenbach, im Aargau und in Zürich. Jetzt Offerte anfragen."/>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Culix Clean",
-  "url": "https://culix.ch/",
-  "inLanguage": "de-CH"
-}
-</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{fontFamily:{sans:['system-ui','-apple-system','Segoe UI','Roboto','Helvetica','Arial','sans-serif']}}}}</script>
+<link rel="stylesheet" href="styles.css"/>
 <style>
   :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
   html{scroll-behavior:smooth;scroll-padding-top:84px;background:#fff}
@@ -38,6 +38,18 @@
   dialog{border:0;border-radius:16px;max-width:520px;width:calc(100% - 32px);padding:0}
   dialog::backdrop{background:rgba(15,23,42,.6)}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  /* Hero: bewegter Seifenschaum-Hintergrund */
+  #home{position:relative;overflow:hidden;isolation:isolate}
+  #home>.max-w-6xl{position:relative;z-index:2}
+  .foam{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .foam-photo{position:absolute;left:-509px;right:0;top:-311px;bottom:0;background:url(schaum.jpg) 0 0/509px 311px repeat;mix-blend-mode:screen;opacity:.16;animation:foamPan 40s ease-in-out infinite alternate;will-change:transform}
+  @keyframes foamPan{from{transform:translate3d(0,0,0)}to{transform:translate3d(509px,311px,0)}}
+  .foam::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,23,42,.35),rgba(15,23,42,0) 62%)}
+  .bub{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),rgba(255,255,255,.12) 28%,rgba(103,232,249,.07) 62%,rgba(255,255,255,0) 72%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 0 14px rgba(255,255,255,.14),0 0 18px rgba(103,232,249,.1);animation:bubSway var(--t) ease-in-out var(--d) infinite alternate;will-change:transform}
+  @keyframes bubSway{from{transform:translate3d(calc(var(--dx)*-1),calc(var(--dy)*-1),0)}to{transform:translate3d(var(--dx),var(--dy),0)}}
+  @media (max-width:640px){.bub:nth-child(n+10){display:none}}
+  @media (prefers-reduced-motion:reduce){.foam-photo,.bub{animation:none!important}}
+
 </style>
 </head>
 <body class="font-sans antialiased">
@@ -68,6 +80,25 @@
 <main>
 <!-- HERO -->
 <section id="home" class="pt-32 pb-20 bg-gradient-to-br from-slate-900 via-slate-800 to-blue-700 text-white">
+  <div class="foam" aria-hidden="true">
+    <div class="foam-photo"></div>
+    <span class="bub" style="--x:6%;--y:18%;--s:70px;--t:11.9s;--d:-1.8s;--dx:-20px;--dy:-45px"></span>
+    <span class="bub" style="--x:14%;--y:62%;--s:38px;--t:14.2s;--d:-12.9s;--dx:-19px;--dy:-49px"></span>
+    <span class="bub" style="--x:22%;--y:36%;--s:22px;--t:12.8s;--d:-3.1s;--dx:19px;--dy:-36px"></span>
+    <span class="bub" style="--x:30%;--y:80%;--s:56px;--t:14.7s;--d:-8.6s;--dx:-36px;--dy:25px"></span>
+    <span class="bub" style="--x:38%;--y:12%;--s:30px;--t:17.8s;--d:-0.8s;--dx:-27px;--dy:31px"></span>
+    <span class="bub" style="--x:46%;--y:54%;--s:90px;--t:13.9s;--d:-7.9s;--dx:-21px;--dy:-45px"></span>
+    <span class="bub" style="--x:54%;--y:86%;--s:26px;--t:9.9s;--d:-7.0s;--dx:-37px;--dy:-53px"></span>
+    <span class="bub" style="--x:60%;--y:26%;--s:48px;--t:15.1s;--d:-6.5s;--dx:32px;--dy:45px"></span>
+    <span class="bub" style="--x:68%;--y:70%;--s:64px;--t:11.7s;--d:-9.3s;--dx:-20px;--dy:55px"></span>
+    <span class="bub" style="--x:74%;--y:10%;--s:34px;--t:13.5s;--d:-4.6s;--dx:27px;--dy:-29px"></span>
+    <span class="bub" style="--x:80%;--y:44%;--s:84px;--t:13.6s;--d:-2.2s;--dx:22px;--dy:48px"></span>
+    <span class="bub" style="--x:86%;--y:78%;--s:30px;--t:9.4s;--d:-6.3s;--dx:28px;--dy:53px"></span>
+    <span class="bub" style="--x:92%;--y:22%;--s:52px;--t:14.2s;--d:-6.5s;--dx:-26px;--dy:26px"></span>
+    <span class="bub" style="--x:96%;--y:60%;--s:24px;--t:9.5s;--d:-6.7s;--dx:27px;--dy:44px"></span>
+    <span class="bub" style="--x:10%;--y:88%;--s:44px;--t:9.2s;--d:-4.2s;--dx:-37px;--dy:-53px"></span>
+    <span class="bub" style="--x:50%;--y:34%;--s:18px;--t:9.5s;--d:-7.3s;--dx:-41px;--dy:-47px"></span>
+  </div>
   <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
     <div>
       <p class="inline-block text-cyan-300 text-sm font-semibold border border-cyan-300/40 bg-cyan-300/10 rounded-full px-4 py-1.5 mb-5">Professionell. Zuverlässig. Gründlich.</p>
@@ -212,7 +243,7 @@ const icons=()=>document.querySelectorAll('i[data-i]').forEach(el=>{el.outerHTML
 // Inhalte aus der bestehenden Culix-Website
 const S=[['🏠','Haushaltsreinigung','Wohnung & Haus – diskret, verlässlich und regelmässig.'],
 ['🏢','Büro & Gewerbe','Saubere Arbeitsräume – auch ausserhalb der Geschäftszeiten.'],
-['🧹','Unterhaltsreinigung','Treppenhäuser & Allgemeinbereiche – laufend gepflegt.'],
+['🏗️','Unterhaltsreinigung','Treppenhäuser & Allgemeinbereiche – laufend gepflegt.'],
 ['🔑','Endreinigung','Wohnungsübergabe – sauber, gründlich, termingerecht.'],
 ['🛠️','Hauswartung','Kontrolle, Kleinreparaturen & Koordination inklusive.'],
 ['🗑️','Entsorgung','Sperrgut, Kehricht & Sondermüll – fachgerecht entsorgt.'],
